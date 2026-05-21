@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ACCESS SYSTEM</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#020b12;
+font-family:"Courier New", monospace;
+overflow:hidden;
+color:#7cecff;
+}
+
+/* background grid */
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:radial-gradient(#4fdcff33 1px, transparent 1px);
+background-size:40px 40px;
+animation:move 12s linear infinite;
+opacity:0.25;
+}
+
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+.panel{
+position:relative;
+z-index:2;
+background:rgba(3,24,38,0.95);
+border:2px solid #4fdcff;
+padding:30px;
+width:340px;
+text-align:center;
+border-radius:12px;
+box-shadow:0 0 25px #4fdcff;
+animation:glow 2s infinite alternate;
+}
+
+h2{
+letter-spacing:4px;
+animation:flicker 1.5s infinite;
+}
+
+input{
+width:85%;
+padding:12px;
+background:black;
+border:2px solid #4fdcff;
+color:#7cecff;
+text-align:center;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 20px;
+background:#4fdcff;
+border:none;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #4fdcff;
+}
+
+#msg{
+margin-top:15px;
+min-height:40px;
+}
+
+/* shake error */
+.shake{
+animation:shake 0.4s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+
+/* result number */
+#result{
+display:none;
+font-size:180px;
+font-weight:bold;
+color:#7cecff;
+text-shadow:
+0 0 10px #4fdcff,
+0 0 30px #4fdcff,
+0 0 60px #4fdcff;
+animation:pop 0.8s ease, flicker 1.5s infinite;
+margin-top:20px;
+}
+
+@keyframes pop{
+from{transform:scale(0.2);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+@keyframes flicker{
+0%,100%{opacity:1;}
+50%{opacity:0.6;}
+}
+
+@keyframes glow{
+from{box-shadow:0 0 10px #4fdcff;}
+to{box-shadow:0 0 35px #4fdcff;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+
+<h2>SYSTEM ACCESS</h2>
+
+<input id="code" placeholder="ENTER CODE">
+
+<button onclick="check()">ENTER</button>
+
+<div id="msg"></div>
+
+<div id="result">1</div>
+
+</div>
+
+<script>
+
+function check(){
+
+let val = document.getElementById("code").value;
+let msg = document.getElementById("msg");
+
+if(val === "1514529121291514"){
+
+msg.innerHTML="ACCESS GRANTED";
+
+setTimeout(()=>{
+
+document.getElementById("code").style.display="none";
+document.querySelector("button").style.display="none";
+document.getElementById("result").style.display="block";
+msg.innerHTML="";
+
+},700);
+
+}else{
+
+msg.innerHTML="ACCESS DENIED";
+
+let panel = document.querySelector(".panel");
+panel.classList.add("shake");
+
+setTimeout(()=>{
+panel.classList.remove("shake");
+},400);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
